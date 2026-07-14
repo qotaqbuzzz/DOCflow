@@ -1,0 +1,45 @@
+{
+  "dataset_id": "accounting_act",
+  "category": "accounting",
+  "version": 1,
+  "title": "Act of Completed Work",
+  "description": "Act of Completed Work",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Act of Completed Work",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Act number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Act date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "seller_bin",
+          "label": "Performer BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "buyer_bin",
+          "label": "Customer BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "total",
+          "label": "Total",
+          "type": "number",
+          "priority": "required"
+        }
+      ]
+    }
+  ]
+}

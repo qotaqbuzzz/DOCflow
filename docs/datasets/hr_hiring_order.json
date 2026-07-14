@@ -1,0 +1,50 @@
+{
+  "dataset_id": "hr_hiring_order",
+  "category": "hr",
+  "version": 1,
+  "title": "Hiring Order",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Hiring Order",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Order number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Order date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "employee_name",
+          "label": "Employee name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "employee_iin",
+          "label": "Employee IIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "position",
+          "label": "Position",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "start_date",
+          "label": "Start date",
+          "type": "date",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

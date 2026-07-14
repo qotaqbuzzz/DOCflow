@@ -1,0 +1,57 @@
+{
+  "dataset_id": "accounting_invoice",
+  "category": "accounting",
+  "version": 1,
+  "title": "Invoice for Payment",
+  "description": "Payment invoice / счёт на оплату",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Invoice",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Invoice number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Invoice date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "seller_bin",
+          "label": "Seller BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "buyer_bin",
+          "label": "Buyer BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "total",
+          "label": "Total amount",
+          "type": "number",
+          "priority": "required"
+        },
+        {
+          "path": "currency",
+          "label": "Currency",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "currency",
+          "label": "Валюта",
+          "type": "currency",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

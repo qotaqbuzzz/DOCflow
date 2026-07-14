@@ -1,0 +1,51 @@
+{
+  "dataset_id": "accounting_esf",
+  "category": "accounting",
+  "version": 1,
+  "title": "Electronic Invoice (ESF)",
+  "description": "Electronic Invoice (ESF)",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Electronic Invoice (ESF)",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Document number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Document date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "seller_bin",
+          "label": "Seller BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "buyer_bin",
+          "label": "Buyer BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "total",
+          "label": "Total amount",
+          "type": "number",
+          "priority": "required"
+        },
+        {
+          "path": "vat_amount",
+          "label": "VAT amount",
+          "type": "number",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

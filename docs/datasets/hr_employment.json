@@ -1,0 +1,65 @@
+{
+  "dataset_id": "hr_employment",
+  "category": "hr",
+  "version": 1,
+  "title": "Employment Contract",
+  "description": "Employment Contract",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Employment Contract",
+      "fields": [
+        {
+          "path": "employee_name",
+          "label": "Employee name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "employee_iin",
+          "label": "Employee IIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "employer_bin",
+          "label": "Employer BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "position",
+          "label": "Position",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "start_date",
+          "label": "Start date",
+          "type": "date",
+          "priority": "recommended"
+        },
+        {
+          "path": "contract_type",
+          "label": "Тип договора",
+          "type": "enum",
+          "priority": "recommended",
+          "options": [
+            {
+              "value": "indefinite",
+              "label": "Бессрочный"
+            },
+            {
+              "value": "fixed_term",
+              "label": "Срочный"
+            },
+            {
+              "value": "part_time",
+              "label": "Неполный день"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

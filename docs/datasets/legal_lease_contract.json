@@ -1,0 +1,44 @@
+{
+  "dataset_id": "legal_lease_contract",
+  "category": "legal",
+  "version": 1,
+  "title": "Lease Contract",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Lease Contract",
+      "fields": [
+        {
+          "path": "admin.contract_id",
+          "label": "Contract ID",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "admin.signing_date",
+          "label": "Signing date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "lessor_name",
+          "label": "Арендодатель",
+          "type": "counterparty",
+          "priority": "required"
+        },
+        {
+          "path": "lessee_name",
+          "label": "Арендатор",
+          "type": "counterparty",
+          "priority": "required"
+        },
+        {
+          "path": "monthly_rent",
+          "label": "Monthly rent",
+          "type": "number",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

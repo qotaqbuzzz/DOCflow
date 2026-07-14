@@ -1,0 +1,44 @@
+{
+  "dataset_id": "bank_payment_order",
+  "category": "bank",
+  "version": 1,
+  "title": "Payment Order",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Payment Order",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Payment number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "payment_date",
+          "label": "Payment date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "amount",
+          "label": "Amount",
+          "type": "number",
+          "priority": "required"
+        },
+        {
+          "path": "counterparty_bin",
+          "label": "Counterparty BIN",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "purpose",
+          "label": "Payment purpose",
+          "type": "string",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

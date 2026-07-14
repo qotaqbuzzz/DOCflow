@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-sidebar: #0f172a;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-active: #334155;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+
+/* Faithful Word preview (docx-preview library) */
+.docx-preview-host .docx-wrapper {
+  margin: 0 auto;
+  background: white;
+  padding: 0;
+}
+
+.docx-preview-host section.docx {
+  box-shadow: none !important;
+  margin-bottom: 1rem;
+}

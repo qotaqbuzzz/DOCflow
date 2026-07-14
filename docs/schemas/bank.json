@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kz-sme/bank",
+  "title": "Bank Document",
+  "type": "object",
+  "required": ["doc_type"],
+  "properties": {
+    "doc_type": {"type": "string", "enum": ["bank_statement", "payment_order"]},
+    "doc_number": {"type": "string"},
+    "payment_date": {"type": "string", "format": "date"},
+    "account_number": {"type": "string"},
+    "bank_name": {"type": "string"},
+    "counterparty_name": {"type": "string"},
+    "counterparty_bin": {"type": "string", "pattern": "^\\d{12}$"},
+    "counterparty_account": {"type": "string"},
+    "amount": {"type": "number"},
+    "currency": {"type": "string", "default": "KZT"},
+    "purpose": {"type": "string"},
+    "debit_credit": {"type": "string", "enum": ["debit", "credit"]},
+    "statement_period_from": {"type": "string", "format": "date"},
+    "statement_period_to": {"type": "string", "format": "date"},
+    "opening_balance": {"type": "number"},
+    "closing_balance": {"type": "number"},
+    "transactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {"type": "string", "format": "date"},
+          "amount": {"type": "number"},
+          "purpose": {"type": "string"},
+          "counterparty": {"type": "string"}
+        }
+      }
+    }
+  }
+}

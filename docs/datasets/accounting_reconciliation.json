@@ -1,0 +1,45 @@
+{
+  "dataset_id": "accounting_reconciliation",
+  "category": "accounting",
+  "version": 1,
+  "title": "Reconciliation Act",
+  "description": "Reconciliation Act",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Reconciliation Act",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Act number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Act date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "party_a_bin",
+          "label": "Party A BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "party_b_bin",
+          "label": "Party B BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "closing_balance",
+          "label": "Closing balance",
+          "type": "number",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "dataset_id": "counterparty",
+  "category": "counterparty",
+  "version": 1,
+  "title": "Counterparty Requisites",
+  "description": "Canonical counterparty identity, tax IDs, contacts, addresses, and banking requisites",
+  "sections": [
+    {
+      "id": "identity",
+      "title": "Identity",
+      "fields": [
+        {
+          "path": "identity.legal_name",
+          "label": "Legal Name",
+          "type": "string",
+          "priority": "required",
+          "alternates": [
+            "legal_name",
+            "name"
+          ]
+        },
+        {
+          "path": "identity.short_name",
+          "label": "Short Name",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "short_name"
+          ]
+        },
+        {
+          "path": "identity.entity_type",
+          "label": "Entity Type",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "entity_type"
+          ]
+        },
+        {
+          "path": "identity.country",
+          "label": "Country",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "country"
+          ]
+        },
+        {
+          "path": "identity.default_role",
+          "label": "Default Role",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "role",
+            "default_role"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax_registration",
+      "title": "Tax & Registration",
+      "fields": [
+        {
+          "path": "tax_registration.bin",
+          "label": "BIN",
+          "type": "string",
+          "priority": "required",
+          "alternates": [
+            "bin",
+            "tax_id",
+            "tax_registration.foreign_tax_id",
+            "foreign_tax_id"
+          ]
+        },
+        {
+          "path": "tax_registration.foreign_tax_id",
+          "label": "Foreign Tax ID",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "foreign_tax_id"
+          ]
+        },
+        {
+          "path": "tax_registration.iin",
+          "label": "IIN",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "iin"
+          ]
+        },
+        {
+          "path": "tax_registration.rnn",
+          "label": "RNN",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "rnn"
+          ]
+        },
+        {
+          "path": "tax_registration.kbe",
+          "label": "KBE",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "kbe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "title": "Contacts & Signatories",
+      "fields": [
+        {
+          "path": "contacts.signatory_name",
+          "label": "Signatory Name",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "signatory_name",
+            "signatory"
+          ]
+        },
+        {
+          "path": "contacts.signatory_title",
+          "label": "Signatory Title",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "signatory_title"
+          ]
+        },
+        {
+          "path": "contacts.authority_reference",
+          "label": "Authority Reference",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "authority_reference"
+          ]
+        },
+        {
+          "path": "contacts.contact_email",
+          "label": "Contact Email",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "contact_email",
+            "email"
+          ]
+        },
+        {
+          "path": "contacts.contact_phone",
+          "label": "Contact Phone",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "contact_phone",
+            "phone"
+          ]
+        },
+        {
+          "path": "contacts.website",
+          "label": "Website",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "website"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Address",
+      "fields": [
+        {
+          "path": "address.legal_address",
+          "label": "Legal Address",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "legal_address",
+            "address"
+          ]
+        },
+        {
+          "path": "address.postal_address",
+          "label": "Postal Address",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "postal_address"
+          ]
+        },
+        {
+          "path": "address.city",
+          "label": "City",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "city"
+          ]
+        },
+        {
+          "path": "address.region",
+          "label": "Region",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "region"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banking",
+      "title": "Banking",
+      "fields": [
+        {
+          "path": "banking.bank_name",
+          "label": "Bank Name",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "bank_name"
+          ]
+        },
+        {
+          "path": "banking.bank_account",
+          "label": "Bank Account / IBAN",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "bank_account",
+            "iban"
+          ]
+        },
+        {
+          "path": "banking.swift",
+          "label": "SWIFT",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": [
+            "swift"
+          ]
+        },
+        {
+          "path": "banking.correspondent_bank",
+          "label": "Correspondent Bank",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "correspondent_bank"
+          ]
+        },
+        {
+          "path": "banking.account_currency",
+          "label": "Account Currency",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "account_currency"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commercial",
+      "title": "Commercial",
+      "fields": [
+        {
+          "path": "commercial.vendor_number",
+          "label": "Vendor Number",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "vendor_number"
+          ]
+        },
+        {
+          "path": "commercial.customer_number",
+          "label": "Customer Number",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "customer_number"
+          ]
+        },
+        {
+          "path": "commercial.notes",
+          "label": "Notes",
+          "type": "string",
+          "priority": "optional",
+          "alternates": [
+            "notes"
+          ]
+        }
+      ]
+    }
+  ]
+}

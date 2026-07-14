@@ -1,0 +1,395 @@
+{
+  "dataset_id": "legal_trade_contract",
+  "category": "legal",
+  "version": 3,
+  "title": "Договор купли-продажи",
+  "description": "Договоры поставки и торговые контракты (KZ SME)",
+  "sections": [
+    {
+      "id": "admin",
+      "title": "Основное",
+      "fields": [
+        {
+          "path": "admin.contract_id",
+          "label": "Номер договора",
+          "type": "string",
+          "priority": "required",
+          "alternates": ["contract_number"]
+        },
+        {
+          "path": "admin.signing_date",
+          "label": "Дата подписания",
+          "type": "date",
+          "priority": "required",
+          "alternates": ["contract_date"]
+        },
+        {
+          "path": "admin.document_kind",
+          "label": "Вид документа",
+          "type": "enum",
+          "priority": "recommended",
+          "alternates": ["document_kind"]
+        },
+        {
+          "path": "admin.parent_contract_id",
+          "label": "Основной договор",
+          "type": "contract",
+          "priority": "recommended",
+          "required_when": {
+            "path": "admin.document_kind",
+            "not_in": ["main_contract"]
+          },
+          "alternates": ["parent_contract_id", "linked_contract_id"]
+        },
+        {
+          "path": "admin.document_type",
+          "label": "Тип договора",
+          "type": "enum",
+          "priority": "optional",
+          "alternates": ["doc_type"]
+        },
+        {
+          "path": "admin.category",
+          "label": "Категория",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "admin.effective_date",
+          "label": "Действует с",
+          "type": "date",
+          "priority": "recommended",
+          "alternates": ["valid_from"]
+        },
+        {
+          "path": "admin.department",
+          "label": "Подразделение",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "operation_type",
+          "label": "Тип операции",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "commodity_group",
+          "label": "Товарная группа",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "total_quantity",
+          "label": "Кол-во",
+          "type": "number",
+          "priority": "recommended",
+          "alternates": ["quantity", "contract_quantity"]
+        },
+        {
+          "path": "tender_number",
+          "label": "Номер тендера",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "language",
+          "label": "Язык договора",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "admin.responsible_person",
+          "label": "Исполнитель",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "parties",
+      "title": "Стороны",
+      "fields": [
+        {
+          "path": "parties[role=seller].legal_name",
+          "label": "Продавец",
+          "type": "counterparty",
+          "priority": "required",
+          "alternates": ["parties[role=seller].name", "seller"]
+        },
+        {
+          "path": "parties[role=seller].bin",
+          "label": "БИН продавца",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].signatory_name",
+          "label": "Подписант (продавец)",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": ["parties[role=seller].director_name"]
+        },
+        {
+          "path": "parties[role=seller].address",
+          "label": "Адрес (продавец)",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].authority_reference",
+          "label": "Основание (продавец)",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].country",
+          "label": "Страна (продавец)",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].bank_account",
+          "label": "Р/с (продавец)",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].bank_name",
+          "label": "Банк (продавец)",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].legal_name",
+          "label": "Покупатель",
+          "type": "counterparty",
+          "priority": "required",
+          "alternates": ["parties[role=buyer].name", "buyer"]
+        },
+        {
+          "path": "parties[role=buyer].bin",
+          "label": "БИН покупателя",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].signatory_name",
+          "label": "Подписант (покупатель)",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": ["parties[role=buyer].director_name"]
+        },
+        {
+          "path": "parties[role=buyer].address",
+          "label": "Адрес (покупатель)",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].contact_email",
+          "label": "Email (покупатель)",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].authority_reference",
+          "label": "Основание (покупатель)",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].country",
+          "label": "Страна (покупатель)",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].bank_account",
+          "label": "Р/с (покупатель)",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].bank_name",
+          "label": "Банк (покупатель)",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "financial",
+      "title": "Финансовые условия",
+      "fields": [
+        {
+          "path": "financial.total_contract_value",
+          "label": "Сумма договора",
+          "type": "number",
+          "priority": "recommended",
+          "alternates": ["total_amount"]
+        },
+        {
+          "path": "financial.currency",
+          "label": "Валюта",
+          "type": "currency",
+          "priority": "required",
+          "alternates": ["currency"]
+        },
+        {
+          "path": "financial.payment_terms_text",
+          "label": "Условия оплаты",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "financial.incoterms",
+          "label": "Инкотермс",
+          "type": "enum",
+          "priority": "optional",
+          "alternates": ["incoterms"]
+        },
+        {
+          "path": "financial.vat_rate",
+          "label": "Ставка НДС",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "financial.vat_amount",
+          "label": "Сумма НДС",
+          "type": "number",
+          "priority": "optional"
+        },
+        {
+          "path": "financial.payment_method",
+          "label": "Способ оплаты",
+          "type": "enum",
+          "priority": "optional",
+          "alternates": ["payment_method"]
+        },
+        {
+          "path": "financial.payment_deadline_days",
+          "label": "Срок оплаты (дней)",
+          "type": "integer",
+          "priority": "optional"
+        },
+        {
+          "path": "financial.price_adjustment_clause",
+          "label": "Изменение цены",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "lifecycle",
+      "title": "Сроки",
+      "fields": [
+        {
+          "path": "lifecycle.expiration_date",
+          "label": "Действует по",
+          "type": "date",
+          "priority": "required",
+          "alternates": ["valid_until"]
+        },
+        {
+          "path": "lifecycle.auto_renewal",
+          "label": "Автопролонгация",
+          "type": "boolean",
+          "priority": "optional"
+        },
+        {
+          "path": "lifecycle.notice_period_days",
+          "label": "Срок уведомления (дней)",
+          "type": "integer",
+          "priority": "optional"
+        },
+        {
+          "path": "lifecycle.renewal_terms",
+          "label": "Условия пролонгации",
+          "type": "enum",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "legal_compliance",
+      "title": "Правовые условия",
+      "fields": [
+        {
+          "path": "legal_compliance.governing_law",
+          "label": "Применимое право",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.dispute_jurisdiction",
+          "label": "Подсудность",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.force_majeure",
+          "label": "Форс-мажор",
+          "type": "boolean",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.late_payment_penalties",
+          "label": "Неустойка",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.liability_cap",
+          "label": "Ограничение ответственности",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.confidentiality_clause",
+          "label": "Конфиденциальность",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "storage",
+      "title": "Хранение",
+      "fields": [
+        {
+          "path": "storage.media_type",
+          "label": "Вид носителя",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "admin.registration_journal",
+          "label": "Журнал регистрации",
+          "type": "enum",
+          "priority": "optional"
+        },
+        {
+          "path": "admin.counterparty_number",
+          "label": "№ контрагента",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "storage.location",
+          "label": "Место хранения",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "storage.sheet_count",
+          "label": "Количество листов",
+          "type": "integer",
+          "priority": "optional"
+        }
+      ]
+    }
+  ]
+}

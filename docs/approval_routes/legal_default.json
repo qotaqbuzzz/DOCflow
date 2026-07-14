@@ -1,0 +1,9 @@
+{
+  "id": "legal_default",
+  "label": "Стандартное согласование договора",
+  "steps": [
+    { "role": "lawyer", "label": "Юрист" },
+    { "role": "finance", "label": "Финансовый контроль" },
+    { "role": "director", "label": "Директор" }
+  ]
+}

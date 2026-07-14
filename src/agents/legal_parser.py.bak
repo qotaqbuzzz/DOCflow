@@ -1,0 +1,140 @@
+"""Rule-based parser for trade/supply contract text (fallback when LLM unavailable)."""
+import re
+
+from src.validators.kz.dates import parse_kz_date
+
+
+def parse_trade_contract(text: str, filename: str = "") -> dict:
+    combined = f"{filename}\n{text}"
+    result: dict = {"_parsed_by": "legal_parser"}
+
+    cn = re.search(
+        r"(?:Contract|PURCHASE CONTRACT|CONTRACT)\s*(?:No\.?|№)?\s*([A-Z0-9/\-]+)",
+        combined, re.IGNORECASE,
+    )
+    if cn:
+        result["contract_number"] = cn.group(1).strip()
+
+    tender = re.search(r"Tender\s*(?:number|no\.?)\s*:?\s*([A-Z0-9]+)", combined, re.IGNORECASE)
+    if tender:
+        result["tender_number"] = tender.group(1).strip()
+
+    dates = re.findall(r"\b(\d{2}\.\d{2}\.\d{4})\b", combined)
+    if dates:
+        result["contract_date"] = dates[0]
+
+    parties = []
+    if re.search(r"\bSupplier\b", combined, re.IGNORECASE):
+        seller = _extract_party_block(combined, "Supplier", "Buyer")
+        if seller:
+            parties.append({"role": "seller", **seller})
+    if re.search(r"\bBuyer\b", combined, re.IGNORECASE):
+        buyer = _extract_party_block(combined, "Buyer", "Supplier|This Contract|Tender")
+        if buyer:
+            parties.append({"role": "buyer", **buyer})
+    if parties:
+        result["parties"] = parties
+
+    currency = re.search(r"\b(USD|EUR|KZT|US\$)\b", combined)
+    if currency:
+        result["currency"] = currency.group(1).replace("US$", "USD")
+
+    incoterms = re.search(r"\b(FCA|CIF|DAP|FOB|EXW|DDP|CPT)\b", combined, re.IGNORECASE)
+    if incoterms:
+        result["incoterms"] = incoterms.group(1).upper()
+
+    amounts = re.findall(r"(?:total|amount|price)[:\s]*([\d\s,]+\.?\d*)", combined, re.IGNORECASE)
+    if amounts:
+        try:
+            result["total_amount"] = float(amounts[-1].replace(" ", "").replace(",", ""))
+        except ValueError:
+            pass
+
+    lines = _extract_commodity_lines(combined)
+    if lines:
+        result["lines"] = lines
+        result["commodity_group"] = lines[0].get("commodity")
+
+    conditions = []
+    pay = re.search(r"payment.{0,80}?(?:within|after)\s+(\d+)\s+days?", combined, re.IGNORECASE)
+    if pay:
+        conditions.append({
+            "condition_type": "payment_terms",
+            "text": pay.group(0),
+            "value": f"{pay.group(1)} days",
+        })
+    if conditions:
+        result["conditions"] = conditions
+
+    return result
+
+
+def _extract_party_block(text: str, start_label: str, end_pattern: str) -> dict | None:
+    pattern = rf"{start_label}\s*(.*?)(?={end_pattern}|\Z)"
+    m = re.search(pattern, text, re.IGNORECASE | re.DOTALL)
+    if not m:
+        return None
+    block = m.group(1)[:500]
+    party: dict = {}
+    lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+    name_line = None
+    for ln in lines:
+        if re.search(r"vendor\s*number", ln, re.IGNORECASE):
+            vm = re.search(r"(\d{6,})", ln)
+            if vm:
+                party["vendor_number"] = vm.group(1)
+            continue
+        if len(ln) > 3 and not re.match(r"^\d+$", ln) and "@" not in ln:
+            name_line = ln
+            break
+    if name_line:
+        party["name"] = name_line
+    vendor = re.search(r"Vendor\s*Number\s*(\d+)", block, re.IGNORECASE)
+    if vendor:
+        party["vendor_number"] = vendor.group(1)
+    email = re.search(r"[\w.+-]+@[\w.-]+\.\w+", block)
+    if email:
+        party["contact_email"] = email.group(0)
+    if "Kazakhstan" in block:
+        party["country"] = "Kazakhstan"
+    elif "Italy" in block or "Rome" in block:
+        party["country"] = "Italy"
+    addr_lines = [ln for ln in lines[1:4] if not re.match(r"^\d+$", ln)]
+    if addr_lines:
+        party["address"] = ", ".join(addr_lines)
+    return party if party.get("name") else None
+
+
+def _extract_commodity_lines(text: str) -> list[dict]:
+    lines = []
+    patterns = [
+        r"(wheat|flax|rice|barley|corn|sunflower|lentils|peas)\s*(?:class|grade|кл\.?)?\s*(\d)?",
+        r"(\d+(?:\.\d+)?)\s*(MT|mt|tons?|tonnes?|kg)\s*(?:of\s+)?(\w+)",
+    ]
+    for i, pat in enumerate(patterns):
+        for m in re.finditer(pat, text, re.IGNORECASE):
+            if i == 0:
+                lines.append({"line_no": len(lines) + 1, "commodity": m.group(1).lower(), "grade_class": m.group(2) or ""})
+            else:
+                lines.append({
+                    "line_no": len(lines) + 1,
+                    "quantity": float(m.group(1)),
+                    "unit": m.group(2).upper(),
+                    "commodity": m.group(3).lower(),
+                })
+    return lines[:20]
+
+
+def resolve_operation_type(tenant_bin: str, fields: dict) -> str | None:
+    if fields.get("operation_type") in ("purchase", "sales"):
+        return fields["operation_type"]
+    parties = fields.get("parties", [])
+    for p in parties:
+        if p.get("role") == "seller" and p.get("bin") == tenant_bin:
+            return "sales"
+        if p.get("role") == "buyer" and p.get("bin") == tenant_bin:
+            return "purchase"
+    seller = next((p for p in parties if p.get("role") == "seller"), None)
+    if seller and tenant_bin and seller.get("name"):
+        return "sales"  # default for export contracts when tenant is KZ supplier
+    return fields.get("operation_type")

@@ -1,0 +1,44 @@
+{
+  "dataset_id": "hr_dismissal_order",
+  "category": "hr",
+  "version": 1,
+  "title": "Dismissal Order",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Dismissal Order",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Order number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Order date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "employee_name",
+          "label": "Employee name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "employee_iin",
+          "label": "Employee IIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "end_date",
+          "label": "Dismissal date",
+          "type": "date",
+          "priority": "required"
+        }
+      ]
+    }
+  ]
+}

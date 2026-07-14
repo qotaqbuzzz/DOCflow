@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kz-sme/hr",
+  "title": "HR Document",
+  "type": "object",
+  "required": ["doc_type"],
+  "properties": {
+    "doc_type": {"type": "string", "enum": ["employment_contract", "hiring_order", "timesheet", "dismissal_order"]},
+    "doc_number": {"type": "string"},
+    "doc_date": {"type": "string", "format": "date"},
+    "employee_name": {"type": "string"},
+    "employee_iin": {"type": "string", "pattern": "^\\d{12}$"},
+    "employer_name": {"type": "string"},
+    "employer_bin": {"type": "string", "pattern": "^\\d{12}$"},
+    "position": {"type": "string"},
+    "salary": {"type": "number", "minimum": 0},
+    "start_date": {"type": "string", "format": "date"},
+    "end_date": {"type": "string", "format": "date"},
+    "contract_type": {"type": "string", "enum": ["indefinite", "fixed_term", "part_time"]}
+  }
+}

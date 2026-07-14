@@ -1,0 +1,32 @@
+{
+  "dataset_id": "legal_charter",
+  "category": "legal",
+  "version": 1,
+  "title": "Company Charter",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Charter",
+      "fields": [
+        {
+          "path": "company_name",
+          "label": "Company name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "company_bin",
+          "label": "Company BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "registration_date",
+          "label": "Registration date",
+          "type": "date",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

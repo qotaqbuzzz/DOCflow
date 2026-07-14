@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kz-sme/counterparty",
+  "title": "Counterparty Requisites",
+  "description": "Identity, tax, contact, address, and banking requisites for a counterparty",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "legal_name": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "TOO",
+            "AO",
+            "PT",
+            "KT",
+            "PK",
+            "GP",
+            "GU",
+            "foreign_branch",
+            "IE",
+            "foreign",
+            "other",
+            "LLP",
+            "JSC",
+            "DMCC"
+          ]
+        },
+        "country": {
+          "type": "string"
+        },
+        "default_role": {
+          "type": "string",
+          "enum": [
+            "seller",
+            "buyer",
+            "counterparty",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "legal_name"
+      ]
+    },
+    "tax_registration": {
+      "type": "object",
+      "properties": {
+        "bin": {
+          "type": "string",
+          "pattern": "^\\d{12}$"
+        },
+        "iin": {
+          "type": "string"
+        },
+        "rnn": {
+          "type": "string"
+        },
+        "kbe": {
+          "type": "string"
+        },
+        "foreign_tax_id": {
+          "type": "string"
+        }
+      }
+    },
+    "contacts": {
+      "type": "object",
+      "properties": {
+        "signatory_name": {
+          "type": "string"
+        },
+        "signatory_title": {
+          "type": "string"
+        },
+        "authority_reference": {
+          "type": "string"
+        },
+        "contact_email": {
+          "type": "string"
+        },
+        "contact_phone": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      }
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "legal_address": {
+          "type": "string"
+        },
+        "postal_address": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      }
+    },
+    "banking": {
+      "type": "object",
+      "properties": {
+        "bank_name": {
+          "type": "string"
+        },
+        "bank_account": {
+          "type": "string"
+        },
+        "swift": {
+          "type": "string"
+        },
+        "correspondent_bank": {
+          "type": "string"
+        },
+        "account_currency": {
+          "type": "string"
+        }
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "properties": {
+        "vendor_number": {
+          "type": "string"
+        },
+        "customer_number": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "identity"
+  ]
+}

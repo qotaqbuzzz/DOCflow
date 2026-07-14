@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "payment_request",
+      "label_ru": "Заявка на оплату",
+      "label_en": "Payment request",
+      "icon": "wallet",
+      "doc_types": [
+        "payment_invoice",
+        "invoice",
+        "payment_order"
+      ],
+      "default_doc_type": "payment_invoice",
+      "default_format": "docx",
+      "description_ru": "Счёт на оплату, proforma или платёжное поручение"
+    },
+    {
+      "id": "create_accounting",
+      "label_ru": "Бухгалтерский документ",
+      "label_en": "Accounting document",
+      "icon": "calculator",
+      "category": "accounting",
+      "default_format": "pdf",
+      "description_ru": "ЭСФ, акт, накладная, акт сверки"
+    },
+    {
+      "id": "create_hr",
+      "label_ru": "Кадровый документ",
+      "label_en": "HR document",
+      "icon": "briefcase",
+      "category": "hr",
+      "default_format": "docx",
+      "description_ru": "Трудовой договор, приказы, табель"
+    },
+    {
+      "id": "create_legal",
+      "label_ru": "Юридический документ",
+      "label_en": "Legal document",
+      "icon": "scale",
+      "category": "legal",
+      "default_format": "docx",
+      "description_ru": "Договоры, доверенность, устав"
+    },
+    {
+      "id": "create_bank",
+      "label_ru": "Банковский документ",
+      "label_en": "Bank document",
+      "icon": "wallet",
+      "category": "bank",
+      "default_format": "pdf",
+      "description_ru": "Платёжное поручение, выписка"
+    },
+    {
+      "id": "upload_existing",
+      "label_ru": "Загрузить готовый файл",
+      "label_en": "Upload existing file",
+      "icon": "upload",
+      "action": "upload_tab",
+      "description_ru": "PDF, Word, Excel — классификация и извлечение полей"
+    }
+  ],
+  "output_formats": [
+    {
+      "id": "docx",
+      "label_ru": "Word (.docx)",
+      "label_en": "Word (.docx)",
+      "description_ru": "Редактируемый документ; можно конвертировать в PDF позже"
+    },
+    {
+      "id": "pdf",
+      "label_ru": "PDF",
+      "label_en": "PDF",
+      "description_ru": "Готовый к отправке; генерируется из Word-шаблона"
+    },
+    {
+      "id": "docx_then_pdf",
+      "label_ru": "Word + PDF",
+      "label_en": "Word + PDF",
+      "description_ru": "Оба файла: Word для правок, PDF для превью и архива"
+    }
+  ]
+}

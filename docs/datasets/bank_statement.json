@@ -1,0 +1,39 @@
+{
+  "dataset_id": "bank_statement",
+  "category": "bank",
+  "version": 1,
+  "title": "Bank Statement",
+  "description": "Bank Statement",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Bank Statement",
+      "fields": [
+        {
+          "path": "account_number",
+          "label": "Account number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "statement_period_from",
+          "label": "Period from",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "statement_period_to",
+          "label": "Period to",
+          "type": "date",
+          "priority": "recommended"
+        },
+        {
+          "path": "closing_balance",
+          "label": "Closing balance",
+          "type": "number",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

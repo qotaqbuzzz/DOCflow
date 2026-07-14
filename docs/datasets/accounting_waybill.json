@@ -1,0 +1,39 @@
+{
+  "dataset_id": "accounting_waybill",
+  "category": "accounting",
+  "version": 1,
+  "title": "Goods Waybill",
+  "description": "Goods Waybill",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Goods Waybill",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Waybill number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "doc_date",
+          "label": "Waybill date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "seller_bin",
+          "label": "Shipper BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "buyer_bin",
+          "label": "Consignee BIN",
+          "type": "string",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+pgdata/
+miniodata/
+
+# Node / frontend
+node_modules/
+frontend/erp/dist/
+frontend/erp/e2e-temp/
+
+# Local runtime / data
+data/
+*.db
+.DS_Store
+.cursor/
+*.log
+
+# Editor / OS
+.idea/
+.vscode/

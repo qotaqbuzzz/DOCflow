@@ -1,0 +1,281 @@
+{
+  "constructor_id": "supply_contract_v1",
+  "doc_type": "supply_contract",
+  "template_id": "builtin:supply_contract",
+  "title": "Договор поставки (конструктор)",
+  "description": "Типовой договор поставки с настраиваемыми условиями",
+  "field_mappings": [
+    {
+      "from": "construct.contract_end_date",
+      "to": "admin.effective_date"
+    },
+    {
+      "from": "construct.payment_method",
+      "to": "financial.payment_method"
+    },
+    {
+      "from": "construct.contract_end_date",
+      "to": "lifecycle.expiration_date"
+    }
+  ],
+  "sections": [
+    {
+      "id": "general",
+      "title": "Общие условия",
+      "questions": [
+        {
+          "id": "contract_language",
+          "type": "radio",
+          "label": "Язык договора",
+          "required": true,
+          "options": [
+            {
+              "value": "ru",
+              "label": "Русский"
+            },
+            {
+              "value": "kk",
+              "label": "Казахский"
+            }
+          ],
+          "maps_to": "construct.contract_language"
+        }
+      ]
+    },
+    {
+      "id": "parties_meta",
+      "title": "Стороны",
+      "questions": [
+        {
+          "id": "seller_party_type",
+          "type": "radio",
+          "label": "Продавец",
+          "required": true,
+          "options": [
+            {
+              "value": "legal",
+              "label": "Юридическое лицо"
+            },
+            {
+              "value": "individual",
+              "label": "Физическое лицо"
+            }
+          ],
+          "maps_to": "construct.seller_party_type"
+        },
+        {
+          "id": "buyer_party_type",
+          "type": "radio",
+          "label": "Покупатель",
+          "required": true,
+          "options": [
+            {
+              "value": "legal",
+              "label": "Юридическое лицо"
+            },
+            {
+              "value": "individual",
+              "label": "Физическое лицо"
+            }
+          ],
+          "maps_to": "construct.buyer_party_type"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "НДС и расчёты",
+      "questions": [
+        {
+          "id": "vat_mode",
+          "type": "radio",
+          "label": "Налог на добавленную стоимость (НДС)",
+          "required": true,
+          "options": [
+            {
+              "value": "with_vat",
+              "label": "С учётом НДС"
+            },
+            {
+              "value": "without_vat",
+              "label": "Без учёта НДС"
+            },
+            {
+              "value": "exempt",
+              "label": "НДС не облагается"
+            },
+            {
+              "value": "vat_on_top",
+              "label": "Цена без НДС, НДС начисляется дополнительно"
+            }
+          ],
+          "maps_to": "construct.vat_mode"
+        },
+        {
+          "id": "payment_terms",
+          "type": "radio",
+          "label": "Порядок расчётов",
+          "required": true,
+          "options": [
+            {
+              "value": "full_prepay",
+              "label": "100% предоплата до получения товара"
+            },
+            {
+              "value": "partial_prepay",
+              "label": "Аванс и окончательный расчёт после поставки"
+            },
+            {
+              "value": "post_delivery",
+              "label": "100% оплата после получения товара"
+            },
+            {
+              "value": "installment",
+              "label": "Оплата в рассрочку после получения товара"
+            }
+          ],
+          "maps_to": "construct.payment_terms"
+        },
+        {
+          "id": "payment_method",
+          "type": "radio",
+          "label": "Способ оплаты",
+          "required": true,
+          "options": [
+            {
+              "value": "bank",
+              "label": "Безналичный платёж"
+            },
+            {
+              "value": "cash",
+              "label": "Наличными"
+            },
+            {
+              "value": "any",
+              "label": "Любым способом"
+            }
+          ],
+          "maps_to": "construct.payment_method"
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Ответственность и форс-мажор",
+      "questions": [
+        {
+          "id": "liability_mode",
+          "type": "radio",
+          "label": "Ответственность сторон",
+          "required": true,
+          "options": [
+            {
+              "value": "percent",
+              "label": "В процентах от суммы договора"
+            },
+            {
+              "value": "fixed",
+              "label": "В твёрдой денежной сумме"
+            },
+            {
+              "value": "by_law",
+              "label": "В соответствии с законодательством"
+            }
+          ],
+          "maps_to": "construct.liability_mode"
+        },
+        {
+          "id": "force_majeure_mode",
+          "type": "radio",
+          "label": "Форс-мажор",
+          "required": true,
+          "options": [
+            {
+              "value": "detailed",
+              "label": "Подробно регламентируется в договоре"
+            },
+            {
+              "value": "by_law",
+              "label": "В соответствии с законодательством"
+            }
+          ],
+          "maps_to": "construct.force_majeure_mode"
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "Споры и конфиденциальность",
+      "questions": [
+        {
+          "id": "pretrial_required",
+          "type": "radio",
+          "label": "Досудебное урегулирование споров",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Обязательно"
+            },
+            {
+              "value": "no",
+              "label": "Не является обязательным"
+            }
+          ],
+          "maps_to": "construct.pretrial_required"
+        },
+        {
+          "id": "confidentiality",
+          "type": "radio",
+          "label": "Условия конфиденциальности",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Предусматриваются договором"
+            },
+            {
+              "value": "no",
+              "label": "Не предусматриваются"
+            }
+          ],
+          "maps_to": "construct.confidentiality"
+        }
+      ]
+    },
+    {
+      "id": "term",
+      "title": "Срок действия",
+      "questions": [
+        {
+          "id": "contract_term",
+          "type": "radio",
+          "label": "Срок действия договора",
+          "required": true,
+          "options": [
+            {
+              "value": "until_fulfilled",
+              "label": "До исполнения сторонами обязательств"
+            },
+            {
+              "value": "fixed_date",
+              "label": "До определённой календарной даты"
+            }
+          ],
+          "maps_to": "construct.contract_term"
+        },
+        {
+          "id": "contract_end_date",
+          "type": "date",
+          "label": "Дата окончания действия договора",
+          "required": true,
+          "maps_to": "construct.contract_end_date",
+          "visible_when": {
+            "path": "construct.contract_term",
+            "equals": "fixed_date"
+          }
+        }
+      ]
+    }
+  ]
+}

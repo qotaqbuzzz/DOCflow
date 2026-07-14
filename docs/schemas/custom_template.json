@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kz-sme/custom-template",
+  "title": "Custom Document Schema Template",
+  "type": "object",
+  "required": ["schema_id", "schema_name", "category", "fields"],
+  "properties": {
+    "schema_id": {"type": "string", "format": "uuid"},
+    "schema_name": {"type": "string"},
+    "category": {"type": "string", "const": "custom"},
+    "description": {"type": "string"},
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"type": "string", "enum": ["string", "number", "date", "boolean", "bin", "iin"]},
+          "required": {"type": "boolean", "default": false},
+          "description": {"type": "string"}
+        }
+      }
+    }
+  }
+}

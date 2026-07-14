@@ -1,0 +1,39 @@
+{
+  "dataset_id": "legal_service_contract",
+  "category": "legal",
+  "version": 1,
+  "title": "Service Contract",
+  "description": "Service Contract",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Service Contract",
+      "fields": [
+        {
+          "path": "admin.contract_id",
+          "label": "Contract ID",
+          "type": "string",
+          "priority": "required",
+          "alternates": [
+            "contract_number"
+          ]
+        },
+        {
+          "path": "admin.signing_date",
+          "label": "Signing date",
+          "type": "date",
+          "priority": "required",
+          "alternates": [
+            "contract_date"
+          ]
+        },
+        {
+          "path": "parties",
+          "label": "Parties",
+          "type": "array",
+          "priority": "required"
+        }
+      ]
+    }
+  ]
+}

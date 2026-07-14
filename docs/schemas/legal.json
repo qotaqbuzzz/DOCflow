@@ -1,0 +1,240 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kz-sme/legal-trade",
+  "title": "Legal Trade Contract",
+  "description": "Trade/supply contract with administrative, party, financial, lifecycle, and compliance sections",
+  "type": "object",
+  "properties": {
+    "admin": {
+      "type": "object",
+      "properties": {
+        "contract_title": {
+          "type": "string"
+        },
+        "document_type": {
+          "type": "string"
+        },
+        "contract_id": {
+          "type": "string"
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "signing_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "contract_id",
+        "signing_date"
+      ]
+    },
+    "parties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "seller",
+              "consignee",
+              "broker",
+              "bank"
+            ]
+          },
+          "legal_name": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "bin": {
+            "type": "string"
+          },
+          "iin": {
+            "type": "string"
+          },
+          "tax_id": {
+            "type": "string"
+          },
+          "signatory_name": {
+            "type": "string"
+          },
+          "signatory_title": {
+            "type": "string"
+          },
+          "authority_reference": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "contact_email": {
+            "type": "string"
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "bank_account": {
+            "type": "string"
+          },
+          "bank_name": {
+            "type": "string"
+          },
+          "swift": {
+            "type": "string"
+          },
+          "vendor_number": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "financial": {
+      "type": "object",
+      "properties": {
+        "total_contract_value": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "incoterms": {
+          "type": "string"
+        },
+        "payment_terms_text": {
+          "type": "string"
+        },
+        "payment_deadline_days": {
+          "type": "integer"
+        },
+        "payment_triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bank_details": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "price_adjustment_clause": {
+          "type": "string"
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "expiration_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "renewal_terms": {
+          "type": "string"
+        },
+        "auto_renewal": {
+          "type": "boolean"
+        },
+        "notice_period_days": {
+          "type": "integer"
+        },
+        "termination_notice_text": {
+          "type": "string"
+        },
+        "delivery_milestones": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "legal_compliance": {
+      "type": "object",
+      "properties": {
+        "governing_law": {
+          "type": "string"
+        },
+        "dispute_jurisdiction": {
+          "type": "string"
+        },
+        "liability_cap": {
+          "type": "string"
+        },
+        "late_payment_penalties": {
+          "type": "string"
+        },
+        "force_majeure": {
+          "type": "boolean"
+        },
+        "force_majeure_text": {
+          "type": "string"
+        },
+        "exclusivity_clause": {
+          "type": "string"
+        },
+        "confidentiality_clause": {
+          "type": "string"
+        }
+      }
+    },
+    "operation_type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "sales"
+      ]
+    },
+    "contract_number": {
+      "type": "string"
+    },
+    "contract_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "tender_number": {
+      "type": "string"
+    },
+    "commodity_group": {
+      "type": "string"
+    },
+    "total_amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "incoterms": {
+      "type": "string"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "lines": {
+      "type": "array"
+    },
+    "deadlines": {
+      "type": "array"
+    },
+    "conditions": {
+      "type": "array"
+    },
+    "payment_terms": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_number"
+  ]
+}

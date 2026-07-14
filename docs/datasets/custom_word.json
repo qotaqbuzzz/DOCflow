@@ -1,0 +1,39 @@
+{
+  "dataset_id": "custom_word",
+  "category": "custom",
+  "version": 1,
+  "title": "Word Document",
+  "description": "Generic Microsoft Word (.docx) document",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Document",
+      "fields": [
+        {
+          "path": "title",
+          "label": "Title",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "author",
+          "label": "Author",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "doc_date",
+          "label": "Document date",
+          "type": "date",
+          "priority": "optional"
+        },
+        {
+          "path": "summary",
+          "label": "Summary",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+    }
+  ]
+}

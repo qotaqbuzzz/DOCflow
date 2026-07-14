@@ -1,0 +1,38 @@
+{
+  "dataset_id": "legal_registration_certificate",
+  "category": "legal",
+  "version": 1,
+  "title": "Registration Certificate",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Registration Certificate",
+      "fields": [
+        {
+          "path": "certificate_number",
+          "label": "Certificate number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "issue_date",
+          "label": "Issue date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "company_name",
+          "label": "Company name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "company_bin",
+          "label": "Company BIN",
+          "type": "string",
+          "priority": "required"
+        }
+      ]
+    }
+  ]
+}

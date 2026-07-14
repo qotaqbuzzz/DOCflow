@@ -1,0 +1,38 @@
+{
+  "dataset_id": "hr_timesheet",
+  "category": "hr",
+  "version": 1,
+  "title": "Timesheet",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Timesheet",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Timesheet number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "period",
+          "label": "Period",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "employer_bin",
+          "label": "Employer BIN",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "employee_name",
+          "label": "Employee name",
+          "type": "string",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

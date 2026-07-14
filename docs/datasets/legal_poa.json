@@ -1,0 +1,44 @@
+{
+  "dataset_id": "legal_poa",
+  "category": "legal",
+  "version": 1,
+  "title": "Power of Attorney",
+  "sections": [
+    {
+      "id": "main",
+      "title": "Power of Attorney",
+      "fields": [
+        {
+          "path": "doc_number",
+          "label": "Document number",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "issue_date",
+          "label": "Issue date",
+          "type": "date",
+          "priority": "required"
+        },
+        {
+          "path": "principal_name",
+          "label": "Principal name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "agent_name",
+          "label": "Agent name",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "scope",
+          "label": "Scope of authority",
+          "type": "string",
+          "priority": "recommended"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "dataset_id": "legal_supply_contract",
+  "category": "legal",
+  "version": 4,
+  "title": "Договор купли-продажи (зерно)",
+  "description": "Продажа / покупка зерновых — плейсхолдеры Word-шаблона «Договор купли-продажи»",
+  "sections": [
+    {
+      "id": "admin",
+      "title": "Основное",
+      "fields": [
+        {
+          "path": "admin.contract_id",
+          "label": "Номер договора",
+          "placeholder": "номер_договора",
+          "type": "string",
+          "priority": "required",
+          "alternates": ["contract_number"]
+        },
+        {
+          "path": "admin.signing_date",
+          "label": "Дата подписания",
+          "placeholder": "дата_подписания",
+          "type": "date",
+          "priority": "required",
+          "alternates": ["contract_date"]
+        }
+      ]
+        },
+        {
+      "id": "seller",
+      "title": "Продавец",
+      "fields": [
+        {
+          "path": "parties[role=seller].legal_name",
+          "label": "Наименование продавца",
+          "placeholder": "Наименование_продавца",
+          "placeholder_alternates": ["продавец"],
+          "type": "counterparty",
+          "priority": "required",
+          "alternates": ["parties[role=seller].name", "seller"]
+        },
+        {
+          "path": "parties[role=seller].bin",
+          "label": "БИН продавца",
+          "placeholder": "БИН_продавца",
+          "placeholder_alternates": ["бин_продавца"],
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "parties[role=seller].signatory_title",
+          "label": "Должность руководителя (продавец)",
+          "placeholder": "Должность_руководителя_продавца",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "parties[role=seller].signatory_name",
+          "label": "ФИО руководителя (продавец)",
+          "placeholder": "ФИО_руководителя_продавца",
+          "placeholder_alternates": ["подписант_продавец"],
+          "type": "string",
+          "priority": "required",
+          "alternates": ["parties[role=seller].director_name"]
+        },
+        {
+          "path": "parties[role=seller].authority_reference",
+          "label": "Основание полномочий (продавец)",
+          "placeholder": "Основание_полномочий_продавца",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].address",
+          "label": "Адрес продавца",
+          "placeholder": "адрес_продавца",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].phone",
+          "label": "Телефон продавца",
+          "placeholder": "телефон_продавца",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].bank_name",
+          "label": "Банк продавца",
+          "placeholder": "банк_продавец",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=seller].bank_account",
+          "label": "Р/с продавца",
+          "placeholder": "р_с_продавец",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "buyer",
+      "title": "Покупатель",
+      "fields": [
+        {
+          "path": "parties[role=buyer].legal_name",
+          "label": "Наименование покупателя",
+          "placeholder": "Наименование_покупателя",
+          "placeholder_alternates": ["покупатель"],
+          "type": "counterparty",
+          "priority": "required",
+          "alternates": ["parties[role=buyer].name", "buyer"]
+        },
+        {
+          "path": "parties[role=buyer].bin",
+          "label": "БИН покупателя",
+          "placeholder": "БИН_покупателя",
+          "placeholder_alternates": ["бин_покупателя"],
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "parties[role=buyer].signatory_title",
+          "label": "Должность руководителя (покупатель)",
+          "placeholder": "Должность_руководителя_покупателя",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "parties[role=buyer].signatory_name",
+          "label": "ФИО руководителя (покупатель)",
+          "placeholder": "ФИО_руководителя_покупателя",
+          "placeholder_alternates": ["подписант_покупатель"],
+          "type": "string",
+          "priority": "required",
+          "alternates": ["parties[role=buyer].director_name"]
+        },
+        {
+          "path": "parties[role=buyer].authority_reference",
+          "label": "Основание полномочий (покупатель)",
+          "placeholder": "Основание_полномочий_покупателя",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].address",
+          "label": "Адрес покупателя",
+          "placeholder": "адрес_покупателя",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].phone",
+          "label": "Телефон покупателя",
+          "placeholder": "телефон_покупателя",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].bank_name",
+          "label": "Банк покупателя",
+          "placeholder": "банк_покупателя",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "parties[role=buyer].bank_account",
+          "label": "Р/с покупателя",
+          "placeholder": "р_с_покупателя",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "commodity",
+      "title": "Товар",
+      "fields": [
+        {
+          "path": "commodity.name",
+          "label": "Наименование товара",
+          "placeholder": "Наименование_товара",
+          "type": "string",
+          "priority": "required"
+        },
+        {
+          "path": "commodity.origin_country",
+          "label": "Страна происхождения",
+          "placeholder": "Страна_происхождения",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "commodity.harvest_year",
+          "label": "Год урожая",
+          "placeholder": "Год_урожая",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "total_quantity",
+          "label": "Количество",
+          "placeholder": "Количество",
+          "type": "number",
+          "priority": "required",
+          "alternates": ["quantity", "contract_quantity"]
+        },
+        {
+          "path": "commodity.quantity_tolerance",
+          "label": "Допустимое отклонение",
+          "placeholder": "Допустимое_отклонение",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "delivery",
+      "title": "Элеватор и передача",
+      "fields": [
+        {
+          "path": "delivery.elevator_name",
+          "label": "Наименование элеватора",
+          "placeholder": "Наименование_элеватора",
+          "type": "string",
+          "priority": "recommended"
+        },
+        {
+          "path": "delivery.elevator_address",
+          "label": "Адрес элеватора",
+          "placeholder": "Адрес_элеватора",
+          "type": "text",
+          "priority": "recommended"
+        },
+        {
+          "path": "delivery.transfer_method",
+          "label": "Способ передачи",
+          "placeholder": "Способ_передачи",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "delivery.start_date",
+          "label": "Дата начала передачи",
+          "placeholder": "Дата_начала_передачи",
+          "type": "date",
+          "priority": "recommended"
+        },
+        {
+          "path": "delivery.end_date",
+          "label": "Дата окончания передачи",
+          "placeholder": "Дата_окончания_передачи",
+          "type": "date",
+          "priority": "recommended"
+        },
+        {
+          "path": "delivery.documents",
+          "label": "Передаваемые документы",
+          "placeholder": "Передаваемые_документы",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "delivery.title_transfer",
+          "label": "Переход права собственности",
+          "placeholder": "Переход_права_собственности",
+          "type": "text",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "quality",
+      "title": "Качество",
+      "fields": [
+        {
+          "path": "quality.moisture_max",
+          "label": "Влажность",
+          "placeholder": "Влажность",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "quality.weed_impurity_max",
+          "label": "Сорная примесь",
+          "placeholder": "Сорная_примесь",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "quality.grain_impurity_max",
+          "label": "Зерновая примесь",
+          "placeholder": "Зерновая_примесь",
+          "type": "string",
+          "priority": "optional"
+        },
+        {
+          "path": "quality.specifications",
+          "label": "Показатели качества",
+          "placeholder": "Показатели_качества",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "quality.certificate",
+          "label": "Документ качества",
+          "placeholder": "Документ_качества",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+        },
+        {
+      "id": "financial",
+      "title": "Цена и оплата",
+      "fields": [
+        {
+          "path": "financial.unit_price",
+          "label": "Цена за тонну",
+          "placeholder": "Цена_за_тонну",
+          "type": "number",
+          "priority": "required"
+        },
+        {
+          "path": "financial.currency",
+          "label": "Валюта",
+          "placeholder": "Валюта",
+          "type": "currency",
+          "priority": "required",
+          "alternates": ["currency"]
+        },
+        {
+          "path": "financial.vat_rate",
+          "label": "НДС",
+          "placeholder": "НДС",
+          "type": "enum",
+          "priority": "recommended"
+        },
+        {
+          "path": "financial.total_contract_value",
+          "label": "Общая стоимость",
+          "placeholder": "Общая_стоимость",
+          "placeholder_alternates": ["сумма_договора"],
+          "type": "number",
+          "priority": "required",
+          "alternates": ["total_amount"]
+        },
+        {
+          "path": "financial.payment_method",
+          "label": "Способ оплаты",
+          "placeholder": "Способ_оплаты",
+          "type": "enum",
+          "priority": "recommended",
+          "alternates": ["payment_method"]
+        },
+        {
+          "path": "financial.payment_deadline",
+          "label": "Срок оплаты",
+          "placeholder": "Срок_оплаты",
+          "type": "string",
+          "priority": "recommended",
+          "alternates": ["financial.payment_deadline_days"]
+        }
+      ]
+        },
+        {
+      "id": "legal",
+      "title": "Правовые условия",
+      "fields": [
+        {
+          "path": "legal_compliance.seller_obligations",
+          "label": "Обязанности продавца",
+          "placeholder": "Обязанности_продавца",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.buyer_obligations",
+          "label": "Обязанности покупателя",
+          "placeholder": "Обязанности_покупателя",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.liability",
+          "label": "Ответственность сторон",
+          "placeholder": "Ответственность_сторон",
+          "type": "text",
+          "priority": "optional",
+          "alternates": ["legal_compliance.late_payment_penalties"]
+        },
+        {
+          "path": "legal_compliance.force_majeure",
+          "label": "Форс-мажор",
+          "placeholder": "Форс_мажор",
+          "type": "text",
+          "priority": "optional"
+        },
+        {
+          "path": "legal_compliance.dispute_jurisdiction",
+          "label": "Суд",
+          "placeholder": "Суд",
+          "type": "string",
+          "priority": "optional"
+        }
+      ]
+    }
+  ]
+}
